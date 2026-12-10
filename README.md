@@ -1,1 +1,27 @@
 # Spring_Angular_Oauth2_OIDC_Keycloak
+
+## Installation
+
+#### creat-realm
+![creat-realm.png](creat-realm.png)
+
+#### creat client app-test
+![img.png](img.png)
+
+#### roles
+![roles.png](roles.png)
+
+#### users
+![users.png](users.png)
+
+#### POSTMAN
+- Tester l'authentification avec le mot de passe
+![token.png](token.png)
+- Analyser les contenus des deux JWT Access Token et Refresh Token
+![img_1.png](img_1.png)
+- Tester l'authentification avec le Refresh Token
+![img_3.png](img_3.png)
+- Tester l'authentification avec Client ID et Client Secret
+![img_2.png](img_2.png)
+
+## 

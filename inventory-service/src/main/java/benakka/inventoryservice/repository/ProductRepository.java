@@ -1,4 +1,7 @@
 package benakka.inventoryservice.repository;
 
-public class ff {
+import benakka.inventoryservice.entities.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ProductRepository extends JpaRepository<Product,String> {
 }

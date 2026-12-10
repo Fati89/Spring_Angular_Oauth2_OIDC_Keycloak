@@ -22,19 +22,17 @@ import java.util.Arrays;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity, /*JwtAuthConverter jwtAuthConverter*/) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         return httpSecurity
-                //.cors(Customizer.withDefaults())
                 .sessionManagement(sm->sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(ar->ar.requestMatchers("/h2-console/**").permitAll())
+                .csrf(csrf->csrf.disable())
+                .headers(h->h.frameOptions(fo->fo.disable()))
+                .authorizeHttpRequests(ar->ar.requestMatchers("/api/**","/h2-console/**").permitAll())
                 .authorizeHttpRequests(ar->ar.anyRequest().authenticated())
-                .headers(h->h.frameOptions(f->f.disable()))
-                //.oauth2ResourceServer(o2->o2.jwt(jt->jt.jwtAuthenticationConverter(jwtAuthConverter)))
                 .build();
     }
 
-    @Bean
+    //@Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(Arrays.asList("*"));
