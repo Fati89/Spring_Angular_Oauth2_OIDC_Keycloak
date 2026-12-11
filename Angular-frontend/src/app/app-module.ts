@@ -1,12 +1,22 @@
-import {APP_INITIALIZER, NgModule, provideBrowserGlobalErrorListeners} from '@angular/core';
+
+import {
+  APP_INITIALIZER,
+  NgModule,
+  provideBrowserGlobalErrorListeners
+} from '@angular/core';
+
 import { BrowserModule } from '@angular/platform-browser';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { Products } from './ui/products/products';
 import { Customers } from './ui/customers/customers';
-import {HttpClient, HttpClientModule} from '@angular/common/http';
-import {KeycloakService} from 'keycloak-angular';
+
+import {
+  KeycloakBearerInterceptor,
+  KeycloakService
+} from 'keycloak-angular';
 
 function initializeKeycloak(keycloak: KeycloakService) {
   return () =>
@@ -18,18 +28,39 @@ function initializeKeycloak(keycloak: KeycloakService) {
       },
       initOptions: {
         onLoad: 'check-sso',
-        silentCheckSsoRedirectUri:
-          window.location.origin + '/silent-check-sso.html'
+        checkLoginIframe: false
       }
     });
 }
 
 @NgModule({
   declarations: [App, Products, Customers],
-  imports: [BrowserModule, AppRoutingModule, HttpClientModule],
-  providers: [
-    {provide : APP_INITIALIZER, useFactory : initializeKeycloak, multi :true, deps : [KeycloakService]},
+
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    HttpClientModule
   ],
-  bootstrap: [App],
+
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+
+    KeycloakService,
+
+    {
+      provide: APP_INITIALIZER,
+      useFactory: initializeKeycloak,
+      multi: true,
+      deps: [KeycloakService]
+    },
+
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: KeycloakBearerInterceptor,
+      multi: true
+    }
+  ],
+
+  bootstrap: [App]
 })
 export class AppModule {}
