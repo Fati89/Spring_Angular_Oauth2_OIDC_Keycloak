@@ -13,19 +13,19 @@ import java.util.List;
 @RestController
 @AllArgsConstructor
 @RequestMapping("/api")
-
+@CrossOrigin("*")
 public class ProductRestController {
     private ProductRepository productRepository;
 
     @GetMapping("/products")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    //@PreAuthorize("hasAuthority('ADMIN')")
     public List<Product> productList(){
         return productRepository.findAll();
     }
 
 
     @GetMapping("/products/{id}")
-    @PreAuthorize("hasAuthority('USER')")
+    //@PreAuthorize("hasAuthority('USER')")
     public Product productList(@PathVariable String id){
         return productRepository.findById(id).orElse(null);
     }
