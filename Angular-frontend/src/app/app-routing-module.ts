@@ -2,10 +2,11 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import {Products} from './ui/products/products';
 import {Customers} from './ui/customers/customers';
+import {KeycloakAuthGuard} from 'keycloak-angular';
 
 const routes: Routes = [
-  {path:"products",component:Products},
-  {path:"customers",component:Customers}
+  {path:"products",component:Products, canActivate:[KeycloakAuthGuard], data:{roles:['ADMIN']}},
+  {path:"customers",component:Customers, canActivate:[KeycloakAuthGuard], data:{roles:['USER']}}
 ];
 
 @NgModule({
