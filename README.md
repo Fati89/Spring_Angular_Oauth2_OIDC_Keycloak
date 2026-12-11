@@ -39,3 +39,9 @@
 - ![img_9.png](img_9.png)
 - secret
 ![img_8.png](img_8.png)
+
+### securiser l'accée
+#### user autorisé
+![img_10.png](img_10.png)
+#### user non autorisé
+![img_11.png](img_11.png)
