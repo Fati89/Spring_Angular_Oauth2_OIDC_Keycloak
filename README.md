@@ -71,3 +71,6 @@ ajouter Login et Logout
 
 ### Frontend Orders
 ![img_22.png](img_22.png)
+
+### Order-detail
+![img_23.png](img_23.png)
