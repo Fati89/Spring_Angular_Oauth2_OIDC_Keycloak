@@ -1,5 +1,7 @@
 package benakka.orderservice.entities;
 
+import benakka.orderservice.model.Product;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -12,5 +14,9 @@ public class ProductItem {
     private double price;
     private int quantity;
     @ManyToOne
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private Order order;
+
+    @Transient
+    private Product product;
 }
