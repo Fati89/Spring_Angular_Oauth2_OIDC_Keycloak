@@ -1,9 +1,4 @@
-
-import {
-  APP_INITIALIZER,
-  NgModule,
-  provideBrowserGlobalErrorListeners
-} from '@angular/core';
+import { APP_INITIALIZER, NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 
 import { BrowserModule } from '@angular/platform-browser';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
@@ -13,10 +8,8 @@ import { App } from './app';
 import { Products } from './ui/products/products';
 import { Customers } from './ui/customers/customers';
 
-import {
-  KeycloakBearerInterceptor,
-  KeycloakService
-} from 'keycloak-angular';
+import { KeycloakBearerInterceptor, KeycloakService } from 'keycloak-angular';
+import { Orders } from './ui/orders/orders';
 
 function initializeKeycloak(keycloak: KeycloakService) {
   return () =>
@@ -24,23 +17,19 @@ function initializeKeycloak(keycloak: KeycloakService) {
       config: {
         url: 'http://localhost:8080',
         realm: 'glsid-realm',
-        clientId: 'ecom-app-ang'
+        clientId: 'ecom-app-ang',
       },
       initOptions: {
         onLoad: 'check-sso',
-        checkLoginIframe: false
-      }
+        checkLoginIframe: false,
+      },
     });
 }
 
 @NgModule({
-  declarations: [App, Products, Customers],
+  declarations: [App, Products, Customers, Orders],
 
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule
-  ],
+  imports: [BrowserModule, AppRoutingModule, HttpClientModule],
 
   providers: [
     provideBrowserGlobalErrorListeners(),
@@ -51,16 +40,16 @@ function initializeKeycloak(keycloak: KeycloakService) {
       provide: APP_INITIALIZER,
       useFactory: initializeKeycloak,
       multi: true,
-      deps: [KeycloakService]
+      deps: [KeycloakService],
     },
 
     {
       provide: HTTP_INTERCEPTORS,
       useClass: KeycloakBearerInterceptor,
-      multi: true
-    }
+      multi: true,
+    },
   ],
 
-  bootstrap: [App]
+  bootstrap: [App],
 })
 export class AppModule {}

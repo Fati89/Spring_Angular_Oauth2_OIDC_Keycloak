@@ -18,9 +18,9 @@ public class InventoryServiceApplication {
     @Bean
     CommandLineRunner commandLineRunner(ProductRepository productRepository){
         return args -> {
-            productRepository.save(Product.builder().id(UUID.randomUUID().toString()).name("Computer").price(2300).quantity(12).build());
-            productRepository.save(Product.builder().id(UUID.randomUUID().toString()).name("Printer").price(3400).quantity(10).build());
-            productRepository.save(Product.builder().id(UUID.randomUUID().toString()).name("Phone").price(1400).quantity(5).build());
+            productRepository.save(Product.builder().id("P01").name("Computer").price(2300).quantity(12).build());
+            productRepository.save(Product.builder().id("P02").name("Printer").price(3400).quantity(10).build());
+            productRepository.save(Product.builder().id("P03").name("Phone").price(1400).quantity(5).build());
         };
     }
 }

@@ -65,3 +65,9 @@ ajouter Login et Logout
 ![img_19.png](img_19.png)
 #### controller
 ![img_20.png](img_20.png)
+
+#### s'authentifier et consulter les produits
+![img_21.png](img_21.png)
+
+### Frontend Orders
+![img_22.png](img_22.png)
